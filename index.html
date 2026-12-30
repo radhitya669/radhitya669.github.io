@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const saved = localStorage.getItem("color-scheme");
+      document.querySelector('meta[name="color-scheme"]').content = saved ?? "light dark";
+    } catch {}
+  </script>
+  <title>Kaldera Nusantara — Ruang Dengar Musik &amp; Budaya Indonesia</title>
+  <meta name="description" content="Pemutar musik Android open-source dengan 20 tema &amp; maskot budaya Nusantara, 100 tangkapan layar asli, Studio Audio DSP C++ NDK 32-bit float, dan ekosistem plugin .kplug.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+
+  <!-- Sticky Frosted Glass Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Kaldera Nusantara Beranda">
+        <span class="brand-orb" aria-hidden="true"></span>
+        <span class="brand-text">
+          <strong>KALDERA</strong>
+          <small>NUSANTARA</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <a href="#fitur" data-i18n="nav_features">Fitur</a>
+        <a href="#showcase" data-i18n="nav_showcase">Tampilan Asli</a>
+        <a href="#katalog" data-i18n="nav_catalog">Katalog 20 Tema</a>
+        <a href="#cara-pasang" data-i18n="nav_install">Pasang Plugin</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="langToggle" class="pill-btn pill-ghost" aria-label="Ganti bahasa Indonesia atau English">
+          <span id="langLabel">ID</span>
+        </button>
+        <button type="button" id="schemeToggle" class="pill-btn pill-icon" aria-label="Ubah mode cerah atau gelap">
+          <span class="icon-to-dark" aria-hidden="true">☾</span>
+          <span class="icon-to-light" aria-hidden="true">☀</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span data-i18n="hero_badge">v1.1.0 · Open Source GPL-3.0 · 20 Tema &amp; 100 SS Asli</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span data-i18n="hero_title_1">Ruang Dengar</span>
+            <span class="title-accent" data-i18n="hero_title_2">Musik &amp; Budaya Nusantara</span>
+          </h1>
+
+          <p class="hero-lead" data-i18n="hero_lead">
+            Pemutar musik Android dengan 20 tema &amp; maskot budaya Indonesia, mesin Studio Audio DSP C++ NDK 32-bit float, 5 spektrum audio real-time, dan ekosistem plugin <code>.kplug</code> siap unduh langsung.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#katalog" class="btn-primary">
+              <span data-i18n="cta_explore">Jelajahi 20 Tema &amp; Plugin</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <a href="#showcase" class="btn-secondary" data-i18n="cta_showcase">
+              Lihat 100 Tangkapan Layar
+            </a>
+          </div>
+
+          <dl class="hero-stats">
+            <div>
+              <dt>20</dt>
+              <dd data-i18n="stat_themes">Tema &amp; Maskot</dd>
+            </div>
+            <div>
+              <dt>100</dt>
+              <dd data-i18n="stat_shots">SS Asli HP</dd>
+            </div>
+            <div>
+              <dt>32-Bit</dt>
+              <dd data-i18n="stat_dsp">C++ NDK DSP</dd>
+            </div>
+            <div>
+              <dt>90fps</dt>
+              <dd data-i18n="stat_gpu">GPU Motion</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Interactive 5-Srikandi Hero Trailer Stage -->
+        <div class="hero-stage-wrap">
+          <div class="stage-phone" id="heroStage">
+            <div class="stage-notch" aria-hidden="true"></div>
+
+            <!-- LCP Hero Image (fetchpriority="high", NO loading="lazy") -->
+            <img
+              id="heroFrameImg"
+              src="assets/frames/01_bromo_fajar_frame.jpg"
+              alt="Bromo Fajar — Kaldera Nusantara"
+              width="540"
+              height="960"
+              fetchpriority="high"
+              class="stage-frame-img"
+            >
+
+            <div class="stage-top-badge">
+              <span class="stage-region-tag" id="heroRegionTag">Bromo Fajar · Jawa Timur</span>
+              <span class="stage-live-pill">5 SRIKANDI</span>
+            </div>
+
+            <div class="stage-overlay-bottom">
+              <p class="stage-greeting" id="heroGreeting">“Rahayu! Selamat datang di Kaldera Nusantara.”</p>
+              <canvas id="heroSpectrum" width="360" height="54" aria-hidden="true"></canvas>
+              <div class="stage-controls">
+                <button type="button" id="stagePlayBtn" class="stage-play-btn" aria-pressed="true">
+                  <span id="stagePlayIcon">❚❚</span>
+                  <span id="stagePlayText" data-i18n="stage_auto">Putar Otomatis</span>
+                </button>
+                <span class="stage-hint" data-i18n="stage_hint">Siap pasang Video Veo MP4</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="stage-pills" role="tablist" aria-label="Pilih 5 Srikandi Bawaan">
+            <button type="button" class="stage-pill is-active" data-frame="0" role="tab" aria-selected="true">Bromo</button>
+            <button type="button" class="stage-pill" data-frame="1" role="tab" aria-selected="false">Toba</button>
+            <button type="button" class="stage-pill" data-frame="2" role="tab" aria-selected="false">Jogja</button>
+            <button type="button" class="stage-pill" data-frame="3" role="tab" aria-selected="false">Pekalongan</button>
+            <button type="button" class="stage-pill" data-frame="4" role="tab" aria-selected="false">Ubud</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES BENTO SECTION -->
+    <section id="fitur" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker" data-i18n="feat_kicker">TEKNOLOGI &amp; ESTETIKA</span>
+          <h2 class="section-title" data-i18n="feat_title">Diracik Presisi untuk Audiofil &amp; Pencinta Budaya</h2>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card bento-wide">
+            <div class="card-icon">🎛️</div>
+            <h3 data-i18n="f1_title">Studio Audio Native C++ NDK (32-Bit Float)</h3>
+            <p data-i18n="f1_desc">Rantai DSP bebas-lock real-time langsung di C++: Equalizer 10-Band PEQ, AutoEQ, Convolver WAV, Ruang Panggung 3D Spatial, EBU R128 LUFS &amp; 4× True-Peak Limiter, plus profil otomatis per output (Speaker, IEM, Bluetooth, USB DAC).</p>
+            <div class="chip-row">
+              <span>10-Band PEQ</span><span>AutoEQ</span><span>WAV Convolver</span><span>3D Spatial</span><span>LUFS Limiter</span>
+            </div>
+          </article>
+
+          <article class="bento-card">
+            <div class="card-icon">🌈</div>
+            <h3 data-i18n="f2_title">5 Spektrum Audio Real-Time</h3>
+            <p data-i18n="f2_desc">Liquid Aurora (default), Peak Hold, Center Pulse, Ember Matrix, dan Hi-Res Scope yang menari sinkron dengan musik.</p>
+          </article>
+
+          <article class="bento-card">
+            <div class="card-icon">🧩</div>
+            <h3 data-i18n="f3_title">Ekosistem Plugin <code>.kplug</code> v2</h3>
+            <p data-i18n="f3_desc">Pasang tema budaya ber-maskot HD, preset Audio Lab, atau stasiun Radio Nusantara tanpa perlu update APK utama.</p>
+          </article>
+
+          <article class="bento-card">
+            <div class="card-icon">⚡</div>
+            <h3 data-i18n="f4_title">Material 3 Expressive 90fps</h3>
+            <p data-i18n="f4_desc">Header kaca lipat, kapsul Mini Player selaras tema, 7 efek gerak GPU yang bisa di-ON/OFF, dan hemat baterai.</p>
+          </article>
+
+          <article class="bento-card bento-wide">
+            <div class="card-icon">🎭</div>
+            <h3 data-i18n="f5_title">Galeri Koleksi Maskot 3D &amp; Arsip 22 Kisah Nusantara</h3>
+            <p data-i18n="f5_desc">Pigura lengkung 3D Pop-Out yang bereaksi terhadap irama musik, sapaan 15 bahasa daerah, Kartu Penjelajah 3D yang bisa dibalik, serta 22 kronik gunung api &amp; legenda Nusantara offline.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- REAL APP SCREENSHOT SHOWCASE (ALL 5 BUILT-IN THEMES, 5 REAL SHOTS EACH, TAP TO ZOOM!) -->
+    <section id="showcase" class="section section-tinted">
+      <div class="container">
+        <div class="section-head section-head-row">
+          <div>
+            <span class="section-kicker" data-i18n="ss_kicker">TAMPILAN ASLI DI ANDROID · KETUK UNTUK ZOOM</span>
+            <h2 class="section-title" data-i18n="ss_title">5 Tema Bawaan — Cerah maupun Gelap, Serasi Total</h2>
+          </div>
+          <div class="segmented" role="tablist" aria-label="Pilih tema bawaan tangkapan layar">
+            <button type="button" class="seg-btn is-active" data-ss-theme="builtin_bromo" role="tab" aria-selected="true">Bromo</button>
+            <button type="button" class="seg-btn" data-ss-theme="builtin_toba" role="tab" aria-selected="false">Toba</button>
+            <button type="button" class="seg-btn" data-ss-theme="builtin_jogja" role="tab" aria-selected="false">Jogja</button>
+            <button type="button" class="seg-btn" data-ss-theme="builtin_pekalongan" role="tab" aria-selected="false">Pekalongan</button>
+            <button type="button" class="seg-btn" data-ss-theme="builtin_ubud" role="tab" aria-selected="false">Ubud</button>
+          </div>
+        </div>
+
+        <div class="screenshots-grid" id="screenshotsGrid">
+          <!-- Populated cleanly with 5 real screenshots from catalog.json -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 20-THEME & MASCOT CATALOG (5 BUILT-IN + 15 REAL DOWNLOADABLE .KPLUG PLUGINS) -->
+    <section id="katalog" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker" data-i18n="cat_kicker">KATALOG RESMI · 5 BAWAAN + 15 PLUGIN .KPLUG</span>
+          <h2 class="section-title" data-i18n="cat_title">20 Tema &amp; Maskot Budaya Nusantara</h2>
+          <p class="section-sub" data-i18n="cat_sub">Ketuk kartu mana saja untuk melihat <strong>5 tangkapan layar asli</strong> (bisa di-zoom layar penuh!), detail pakaian adat &amp; ikon budaya, coba warna temanya langsung di web, atau unduh file <code>.kplug</code>.</p>
+        </div>
+
+        <!-- Master Bundle Highlight Banner -->
+        <div class="bundle-banner">
+          <div class="bundle-info">
+            <span class="bundle-badge" id="masterPackBadge">MASTER PACK v1.2.0 · 20.8 MB · 15 TEMA SEKALIGUS</span>
+            <h3 data-i18n="bundle_title">Paket Lengkap 15 Tema Nusantara (Sekali Pasang)</h3>
+            <p data-i18n="bundle_desc">Langsung install seluruh 15 tema daerah (7 Cerah + 8 Gelap), 15 panorama vertikal 9:16, dan 15 maskot PNG transparan 1024×1024 dalam satu file <code>.kplug</code>.</p>
+          </div>
+          <a href="downloads/00-paket-lengkap-15-tema-nusantara.kplug" download class="btn-primary bundle-btn" id="masterPackBtn">
+            <span data-i18n="bundle_cta">Unduh Master Pack (.kplug)</span>
+          </a>
+        </div>
+
+        <!-- Search + Category Filters -->
+        <div class="catalog-toolbar">
+          <label class="search-wrap" aria-label="Cari tema Nusantara">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input
+              type="search"
+              id="catalogSearch"
+              class="search-input"
+              placeholder="Cari daerah, pakaian adat, atau ikon (cth. Aceh, Ulos, Borobudur)..."
+              autocomplete="off"
+            >
+          </label>
+
+          <div class="filter-bar" role="tablist" aria-label="Filter tema Nusantara">
+            <button type="button" class="filter-chip is-active" data-filter="all" role="tab" aria-selected="true">Semua (20)</button>
+            <button type="button" class="filter-chip" data-filter="builtin" role="tab" aria-selected="false">5 Bawaan</button>
+            <button type="button" class="filter-chip" data-filter="plugin" role="tab" aria-selected="false">15 Plugin .kplug</button>
+            <button type="button" class="filter-chip" data-filter="light" role="tab" aria-selected="false">☀ Cerah</button>
+            <button type="button" class="filter-chip" data-filter="dark" role="tab" aria-selected="false">☾ Gelap</button>
+          </div>
+        </div>
+
+        <p class="catalog-count" id="catalogCount" aria-live="polite"></p>
+
+        <div class="catalog-grid" id="catalogGrid">
+          <!-- Populated cleanly from assets/catalog.json -->
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW TO INSTALL PLUGIN SECTION -->
+    <section id="cara-pasang" class="section section-tinted">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker" data-i18n="how_kicker">CARA PASANG PLUGIN</span>
+          <h2 class="section-title" data-i18n="how_title">3 Langkah Cepat Pasang Tema <code>.kplug</code></h2>
+        </div>
+
+        <ol class="steps-grid">
+          <li class="step-card">
+            <span class="step-num">01</span>
+            <h3 data-i18n="s1_t">Unduh File <code>.kplug</code></h3>
+            <p data-i18n="s1_d">Pilih satu tema daerah favorit dari katalog di atas, atau langsung unduh Master Pack 15 Tema sekaligus.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-num">02</span>
+            <h3 data-i18n="s2_t">Buka Menu Plugin di Aplikasi</h3>
+            <p data-i18n="s2_d">Masuk ke <strong>Pengaturan → Plugin &amp; Ekstensi → Pasang Plugin (.kplug)</strong> lalu pilih file yang baru diunduh.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-num">03</span>
+            <h3 data-i18n="s3_t">Aktifkan &amp; Nikmati!</h3>
+            <p data-i18n="s3_d">Buka <strong>Tema &amp; Gaya</strong> atau <strong>Galeri Koleksi Maskot 3D</strong> untuk langsung memakai tema &amp; avatar baru dalam 1 ketukan.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong class="footer-brand">KALDERA NUSANTARA</strong>
+        <p class="footer-copy" data-i18n="footer_copy">Dirancang dengan cinta untuk musik dan kekayaan budaya Indonesia · Lisensi GNU GPL-3.0.</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/radhitya669" target="_blank" rel="noopener noreferrer">GitHub @radhitya669</a>
+        <a href="#top" data-i18n="back_top">Kembali ke Atas ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Reset Live-Theme Preview Pill -->
+  <button type="button" id="resetAccentBtn" class="reset-accent-pill" hidden>
+    ↺ <span data-i18n="reset_theme">Reset Tema Web</span>
+  </button>
+
+  <!-- NATIVE THEME DETAIL MODAL (<dialog>, closedby="any", @starting-style) -->
+  <dialog id="themeModal" closedby="any" aria-labelledby="modalTitle">
+    <div class="modal-shell">
+      <div class="modal-hero" id="modalHero">
+        <img id="modalBackdrop" src="" alt="" class="modal-backdrop-img" width="480" height="860" fetchpriority="low">
+        <div class="modal-hero-scrim" aria-hidden="true"></div>
+        <img id="modalMascot" src="" alt="" class="modal-mascot-img" width="480" height="480" fetchpriority="low">
+
+        <form method="dialog" class="modal-close-form">
+          <button type="submit" value="close" class="modal-close-btn" aria-label="Tutup jendela detail">✕</button>
+        </form>
+
+        <div class="modal-badges">
+          <span class="badge-pill" id="modalKindBadge">Plugin .kplug</span>
+          <span class="badge-pill" id="modalModeBadge">Mode Cerah</span>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <p class="modal-region" id="modalRegion">Aceh</p>
+        <h1 id="modalTitle" class="modal-title">Serambi Emas</h1>
+        <p class="modal-greeting" id="modalGreeting">“Saleum teuka!”</p>
+
+        <div class="modal-meta-grid">
+          <div class="meta-box">
+            <span class="meta-label" data-i18n="m_attire">Pakaian Adat</span>
+            <p id="modalAttire">—</p>
+          </div>
+          <div class="meta-box">
+            <span class="meta-label" data-i18n="m_icons">Ikon Budaya</span>
+            <p id="modalIcons">—</p>
+          </div>
+        </div>
+
+        <div class="modal-palette-row">
+          <span class="meta-label" data-i18n="m_palette">Palet Warna &amp; Motif</span>
+          <div class="swatch-strip" id="modalSwatches"></div>
+        </div>
+
+        <!-- 5 Real Screenshots Filmstrip (Tap any to zoom full-screen!) -->
+        <div class="modal-ss-section">
+          <div class="modal-ss-head">
+            <span class="meta-label" data-i18n="m_ss_title">5 Tangkapan Layar Asli Tema</span>
+            <span class="modal-ss-note" data-i18n="m_ss_hint">Ketuk gambar untuk zoom penuh</span>
+          </div>
+          <div class="modal-ss-strip" id="modalSsGrid"></div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" id="modalApplyAccentBtn" class="btn-secondary">
+            <span data-i18n="m_try_accent">Coba Tema di Web Ini</span>
+          </button>
+          <a id="modalDownloadLink" href="#" download class="btn-primary">
+            <span id="modalDownloadLabel">Unduh .kplug</span>
+          </a>
+          <button type="button" id="modalBuiltInBtn" class="btn-primary" hidden>
+            <span>Tersedia Bawaan di Aplikasi</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- NATIVE FULL-SCREEN SCREENSHOT LIGHTBOX (<dialog>, swipeable + Prev/Next) -->
+  <dialog id="lightboxModal" class="lightbox-dialog" closedby="any" aria-labelledby="lightboxTitle">
+    <div class="lightbox-shell">
+      <div class="lightbox-topbar">
+        <div>
+          <h1 id="lightboxTitle" class="lightbox-title">Bromo Fajar</h1>
+          <span id="lightboxCounter" class="lightbox-counter">1 / 5</span>
+        </div>
+        <form method="dialog">
+          <button type="submit" value="close" class="modal-close-btn" aria-label="Tutup lightbox">✕</button>
+        </form>
+      </div>
+
+      <div class="lightbox-stage" id="lightboxStage">
+        <button type="button" id="lbPrevBtn" class="lb-nav lb-prev" aria-label="Gambar sebelumnya">‹</button>
+        <img id="lightboxImg" src="" alt="" class="lightbox-img">
+        <button type="button" id="lbNextBtn" class="lb-nav lb-next" aria-label="Gambar berikutnya">›</button>
+      </div>
+
+      <div class="lightbox-dots" id="lightboxDots" role="tablist" aria-label="Pilih tangkapan layar"></div>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
